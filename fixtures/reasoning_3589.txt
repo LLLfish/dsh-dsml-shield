@@ -1,0 +1,17 @@
+The category totals look consistent. Next I want to verify the rounding helper against the sample cases before touching the report template. The helper rounds at the end, so only half-cent cases can change. Let me inspect the expected values and run a small check.
+
+<｜DSML｜ calls>
+<｜DSML｜ invoke name="run_code">
+<｜DSML｜ parameter name="code" string="true">const cases = [
+  { input: 1.005, expected: 1.01 },
+  { input: 2.675, expected: 2.68 },
+  { input: 4.444, expected: 4.44 },
+];
+for (const item of cases) {
+  const actual = Math.round((item.input + Number.EPSILON) * 100) / 100;
+  inspect(item.input, 'expected', item.expected, 'actual', actual);
+}</｜DSML｜ parameter>
+<｜DSML｜ parameter name="description" string="true">Verify the sample rounding helper against expected values</｜DSML｜ parameter>
+<｜DSML｜ parameter name="timeoutMs" string="false">30000</｜DSML｜ parameter>
+</｜DSML｜ invoke>
+</｜DSML｜ calls>

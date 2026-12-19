@@ -1,0 +1,13 @@
+The sample export is usually quick, so let me read the last log line and check the readiness marker again. If the output is still missing, I will keep the check minimal and try once more.
+
+<｜DSML｜ calls>
+<｜DSML｜ invoke name="run_code">
+<｜DSML｜ parameter name="code" string="true">const fs = process.getBuiltinModule('node:fs');
+const log = fs.readFileSync('samples/export.log', 'utf8');
+const lines = log.trim().split('\n').filter(Boolean);
+inspect('last_line', lines.at(-1));
+inspect('ready', fs.existsSync('samples/ready.json'));</｜DSML｜>
+｜DSML｜ parameter name="description" string="true">Quick read of the sample export log and readiness marker</｜DSML｜>
+｜DSML｜ parameter name="timeoutMs" string="false">10000</｜DSML｜>
+</｜DSML｜ invoke>
+</｜DSML｜ calls>

@@ -1,0 +1,14 @@
+The previous preview command did not run, so the sorting patch is still pending. I will apply it again with a smaller edit: locate the preview helper by name, replace only the sorting line, and then print the surrounding lines to verify the change. After that I can rerun the preview on the sample rows.
+
+<｜DSML｜ calls>
+<｜DSML｜ invoke name="run_code">
+<｜DSML｜ parameter name="code" string="true">const fs = process.getBuiltinModule('node:fs');
+const file = 'samples/preview.js';
+let text = fs.readFileSync(file, 'utf8');
+text = text.replace('return rows.sort(compare);', 'return [...rows].sort(compare);');
+fs.writeFileSync(file, text, 'utf8');
+inspect('updated_preview', text.includes('[...rows].sort(compare)'));</｜DSML｜ parameter>
+<｜DSML｜ parameter name="description" string="true">Patch preview sorting in the sample helper</｜DSML｜ parameter>
+<｜DSML｜ parameter name="timeoutMs" string="false">30000</｜DSML｜ parameter>
+</｜DSML｜ invoke>
+</｜DSML｜ calls>

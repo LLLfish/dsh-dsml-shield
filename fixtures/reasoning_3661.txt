@@ -1,0 +1,18 @@
+The sample check passed, so the next step is the report preview. I need to make sure the preview uses the same sorting rule as the final export: category ascending, then amount descending. If the preview order differs, the generated snapshot would be hard to compare.
+
+Let me patch the preview helper to sort a copy instead of mutating the input array, then rerun the preview.
+
+<｜DSML｜ calls>
+<｜DSML｜ invoke name="run_code">
+<｜DSML｜ parameter name="code" string="true">const rows = [
+  { category: 'books', amount: 12 },
+  { category: 'music', amount: 8 },
+  { category: 'books', amount: 20 },
+];
+const sorted = [...rows].sort((a, b) => a.category.localeCompare(b.category) || b.amount - a.amount);
+inspect('preview_rows', sorted);
+inspect('original_unchanged', rows[0].amount === 12);</｜DSML｜ parameter>
+<｜DSML｜ parameter name="description" string="true">Patch report preview sorting and rerun the sample</｜DSML｜ parameter>
+<｜DSML｜ parameter name="timeoutMs" string="false">30000</｜DSML｜ parameter>
+</｜DSML｜ invoke>
+</｜DSML｜ calls>

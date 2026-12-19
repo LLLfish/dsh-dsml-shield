@@ -1,0 +1,5 @@
+# Keep source/docs LF on every checkout.
+* text=auto eol=lf
+# Fixtures are sanitized synthetic samples: tests assert exact code lengths.
+# Keep their bytes stable and do not let autocrlf add CR bytes on Windows.
+fixtures/** -text

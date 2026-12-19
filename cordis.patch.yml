@@ -1,0 +1,15 @@
+# New profile rows must use `- insert:`. Do not load this beside
+# @goodandready/dsh-dsml-artifact-guard: disable that bundle first.
+- insert:
+    - id: dsml-shield
+      name: dsh-dsml-shield
+      config:
+        enabled: true
+        modelPattern: deepseek
+        maxBufferChars: 1048576
+        recoverToolCallsFromReasoning: true
+        recoverToolCallsFromText: true
+        repairToolCallArguments: true
+        sanitizeResidualMarkup: true
+        selfHealOnSilentCompletion: true
+        maxCorrectionsPerTurn: 1

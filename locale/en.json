@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSML Shield",
+    "description": "One llm/stream owner for DeepSeek DSML leakage: recovers complete DSML tool calls from reasoning or text into native tool calls, repairs DSML-contaminated INVALID_TOOL_ARGUMENTS streams, cleans residual tags, and queues at most two in-turn corrections. Disable dsh-dsml-artifact-guard before enabling this plugin; both rewrite text deltas in order-sensitive hooks. Cleaned or unrecoverable content still cannot be executed as a call unless schema validation succeeds, and already-frozen history is not rewritten."
+  }
+}

@@ -1,0 +1,12 @@
+# Dependencies (installed with npm)
+node_modules/
+
+# npm pack / publish artifacts
+*.tgz
+npm-debug.log*
+.npm/
+
+# Local OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

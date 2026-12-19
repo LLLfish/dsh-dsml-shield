@@ -1,0 +1,19 @@
+The preview now renders the samples in the expected order. I still need to confirm that the summary template reads the adjusted values rather than the cached preview. I will write a small export preview into a temporary folder, inspect the first lines, and compare them with the expected summary text before finishing.
+
+<｜DSML｜ calls>
+<｜DSML｜ invoke name="run_code">
+<｜DSML｜ parameter name="code" string="true">const fs = process.getBuiltinModule('node:fs');
+const rows = [
+  { label: 'east', count: 4 },
+  { label: 'west', count: 9 },
+];
+let total = 0;
+for (const row of rows) total += row.count;
+const summary = rows.map((row) => row.label + ': ' + row.count).join('\n') + '\ntotal: ' + total + '\n';
+fs.mkdirSync('tmp/preview', { recursive: true });
+fs.writeFileSync('tmp/preview/summary.txt', summary, 'utf8');
+inspect('preview', summary);</｜DSML｜ parameter>
+<｜DSML｜ parameter name="description" string="true">Write a small export preview and inspect the summary</｜DSML｜ parameter>
+<｜DSML｜ parameter name="timeoutMs" string="false">30000</｜DSML｜ parameter>
+</｜DSML｜ invoke>
+</｜DSML｜ calls>

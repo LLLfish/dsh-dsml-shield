@@ -1,0 +1,51 @@
+{
+  "name": "dsh-dsml-shield",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Recover leaked DeepSeek DSML calls, repair contaminated tool arguments, clean residual markup, and self-heal once per turn.",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md",
+    "docs/*.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:runtime": "node test/run-runtime-test.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.1-rc.5 <0.4.0-0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "deepseek",
+    "dsml",
+    "tool-calling",
+    "self-heal"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

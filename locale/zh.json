@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSML 防护盾",
+    "description": "用一个 llm/stream 所有者处理 DeepSeek DSML 泄漏：把 reasoning 或 text 中完整的 DSML 调用恢复为原生 tool-call，修复被 DSML 截断的 INVALID_TOOL_ARGUMENTS 参数流，清理残余标签，并在无法恢复时于同一 turn 内最多注入两次纠正。启用本插件前请禁用 dsh-dsml-artifact-guard：两者都会按顺序改写 text-delta，叠加会产生钩子顺序冲突。参数不能通过当前工具 schema 校验时不会执行；已冻结的历史不会改写。"
+  }
+}

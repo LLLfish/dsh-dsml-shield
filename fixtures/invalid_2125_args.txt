@@ -1,0 +1,1 @@
+{"code": "const rows = [12, 7, 21];\nconst total = rows.reduce((sum, value) => sum + value, 0);\ninspect('rows', rows.length, 'total', total);</｜DSML｜ parameter>\n<｜DSML｜ parameter name=\"description\" string=\"true\">Check the sample ledger totals before generating the report</｜DSML｜>\n</｜DSML｜ invoke>\n</｜DSML｜ calls>

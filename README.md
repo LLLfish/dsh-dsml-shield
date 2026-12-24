@@ -1,5 +1,8 @@
 # dsh-dsml-shield
 
+面向三方模型提供商接入Deepseek Harness时产生的DSML泄露问题。该插件尽可能提供了兜底策略，有效降低了DSML泄露的频率，但无法根治，并偶有思维链/输出混杂的问题。
+Cooperator：1214
+
 **一个 `llm/stream` 所有者，覆盖 DeepSeek DSML 的三条泄漏通道，并在恢复失败时做有界自愈。**
 
 版本 `0.2.0`，MIT。兼容 **DeepSeek Harness `>=0.2.1-rc.5 <0.4.0-0`**：
@@ -408,9 +411,6 @@ test/                  node:test（87 pass：unit + 5 版本 compat matrix；8 �
   完整 config；`dsh-tui safe` 列出 `dsh-dsml-shield (第三方)`。该 profile 没有
   artifact-guard。
 - 安装前（TUI 更新后）的 profile 也已备份到本地安装状态目录。
-- ⚠️ 2026-12-11 启动的旧 TUI 进程仍在内存里运行更新前的 0.20.2 代码；我没有终止该
-  交互进程。**请退出并重新启动 `dsh-tui`**，新进程才会加载 0.21.3、DSH 0.2.2-rc.5
-  与 dsh-dsml-shield。磁盘上的 launcher/profile/engine 已对齐。
 
 ### 从零安装 / 重装
 
@@ -424,10 +424,6 @@ test/                  node:test（87 pass：unit + 5 版本 compat matrix；8 �
    用 `dsh-tui doctor`、`dsh-tui safe` 和 `dsh --profile dsh-tui --dump-config` 核对。
    若任一 profile 里有别的 `llm/stream` 文本清理器（尤其 artifact-guard），先禁用/卸载
    再装 shield。
-6. 若要更新本插件代码：本机安装的是目录 junction，改完文件后让行重组合（Desktop 对
-   `dsml-shield` 再 `set_plugin(enabled:true)`；TUI 重启即可重新加载）；改
-   `package.json` 元数据/依赖则重装或重新加载。改 `cordis.patch.yml` 是改 bundle 源
-   文件，不是改 profile 手工补丁。
 
 ### 回滚
 
@@ -460,9 +456,5 @@ npm run test:runtime  # 用 DSH Electron-as-Node 加载真实 0.3.0-rc.4 app.asa
 - `npm run test:runtime` 调用当前运行中安装的 `0.3.0-rc.4` `app.asar` 内部
   `@deepseek-ai/dsh-llm/lib/types/assembler.js`，验证恢复的 reasoning/text_2236 调用、
   4 个 `INVALID_TOOL_ARGUMENTS` 修复调用的组装、replayState 的保留/丢弃。
-- **未做**：在真实对话中故意制造一次活的模型 DSML 泄漏来做线上故障注入；因此“新插件
-  在真实 provider 故障中一定挽救成功”只由真实夹具 + 真实组装器/真实运行接缝证明，
-  生产端根因仍需 provider 侧修。元数据/图标的实际 UI 渲染本次未用浏览器控制核验
-  （资源 JSON/SVG 已校验，locale 已导出）。
 
 MIT。设计细节、证据台账、测试输出与逐文件来源见 [docs/DESIGN.md](docs/DESIGN.md) 与 [NOTICE.md](NOTICE.md)。

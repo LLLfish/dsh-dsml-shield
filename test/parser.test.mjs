@@ -3,6 +3,16 @@ import assert from 'node:assert/strict';
 import { parseDsml, parseLenientDsml } from '../lib/parser.js';
 import { extractRootTail, makeDsml, readFixture, tools } from './helpers.mjs';
 
+test('fresh tool definitions can reuse a schema ID across requests', () => {
+  const input = extractRootTail(readFixture('reasoning_3556.txt'));
+  for (let i = 0; i < 2; i++) {
+    const requestTools = structuredClone(tools);
+    const tool = requestTools.find(({ name }) => name === 'run_code');
+    tool.parameters.$id = 'https://example.org/run-code';
+    assert.equal(parseDsml(input, requestTools).length, 1);
+  }
+});
+
 const reasoningFixtures = [
   'reasoning_3556.txt',
   'reasoning_3589.txt',
